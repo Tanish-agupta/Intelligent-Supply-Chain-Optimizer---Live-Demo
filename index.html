@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Optimizer - Live Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="project-title">🚀 Supply Chain Optimizer - Live Demo</h1>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="dashboard">Live Dashboard</button>
+                    <button class="nav-tab" data-tab="forecasting">Demand Forecasting</button>
+                    <button class="nav-tab" data-tab="inventory">Inventory Optimization</button>
+                    <button class="nav-tab" data-tab="api">API Testing</button>
+                    <button class="nav-tab" data-tab="pipeline">Data Pipeline</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Live Dashboard -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-hero">
+                    <h2>Real-Time Supply Chain Intelligence</h2>
+                    <p class="hero-description">Live monitoring and optimization powered by ensemble ML models</p>
+                </div>
+
+                <div class="live-metrics">
+                    <div class="metric-card live-metric" data-metric="accuracy">
+                        <div class="metric-value" id="accuracy-value">92.4%</div>
+                        <div class="metric-label">Model Accuracy</div>
+                        <div class="metric-trend">+0.3% this hour</div>
+                    </div>
+                    <div class="metric-card live-metric" data-metric="predictions">
+                        <div class="metric-value" id="predictions-value">1,247</div>
+                        <div class="metric-label">Predictions Today</div>
+                        <div class="metric-trend">+156 from yesterday</div>
+                    </div>
+                    <div class="metric-card live-metric" data-metric="savings">
+                        <div class="metric-value" id="savings-value">$127K</div>
+                        <div class="metric-label">Cost Savings (Month)</div>
+                        <div class="metric-trend">+$12K from target</div>
+                    </div>
+                    <div class="metric-card live-metric" data-metric="response">
+                        <div class="metric-value" id="response-value">73ms</div>
+                        <div class="metric-label">Avg Response Time</div>
+                        <div class="metric-trend">-5ms from last hour</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-section">
+                        <div class="chart-container">
+                            <h3>Real-Time Model Performance</h3>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="performance-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-section">
+                        <div class="chart-container">
+                            <h3>Live Prediction Accuracy (24h)</h3>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="accuracy-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="system-health">
+                    <h3>System Health Indicators</h3>
+                    <div class="health-grid">
+                        <div class="health-item">
+                            <div class="health-indicator healthy"></div>
+                            <span>API Services</span>
+                            <span class="health-status">Online</span>
+                        </div>
+                        <div class="health-item">
+                            <div class="health-indicator healthy"></div>
+                            <span>ML Models</span>
+                            <span class="health-status">Active</span>
+                        </div>
+                        <div class="health-item">
+                            <div class="health-indicator healthy"></div>
+                            <span>Data Pipeline</span>
+                            <span class="health-status">Running</span>
+                        </div>
+                        <div class="health-item">
+                            <div class="health-indicator warning"></div>
+                            <span>Cache Memory</span>
+                            <span class="health-status">78% Used</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demand Forecasting -->
+            <section id="forecasting" class="tab-content">
+                <div class="demo-header">
+                    <h2>Interactive Demand Forecasting</h2>
+                    <p>Generate real-time predictions using ensemble ML models</p>
+                </div>
+
+                <div class="forecasting-interface">
+                    <div class="input-panel">
+                        <div class="form-group">
+                            <label class="form-label">Select Product</label>
+                            <select class="form-control" id="product-select">
+                                <option value="ELEC_001">Wireless Headphones</option>
+                                <option value="CLTH_001">Winter Jacket</option>
+                                <option value="HOME_001">Coffee Maker</option>
+                                <option value="SPRT_001">Running Shoes</option>
+                                <option value="BOOK_001">Data Science Handbook</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Forecast Period (Days)</label>
+                            <select class="form-control" id="forecast-period">
+                                <option value="7">7 Days</option>
+                                <option value="14" selected>14 Days</option>
+                                <option value="30">30 Days</option>
+                                <option value="60">60 Days</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Promotion Active</label>
+                            <select class="form-control" id="promotion-active">
+                                <option value="false">No</option>
+                                <option value="true">Yes (+25% boost)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">External Factor Impact</label>
+                            <select class="form-control" id="external-factor">
+                                <option value="1.0">Normal</option>
+                                <option value="1.15">Holiday Season (+15%)</option>
+                                <option value="0.85">Economic Downturn (-15%)</option>
+                                <option value="1.30">Viral Trend (+30%)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" id="generate-forecast">
+                            🎯 Generate Forecast
+                        </button>
+
+                        <div class="prediction-results" id="prediction-results" style="display: none;">
+                            <h4>Forecast Results</h4>
+                            <div class="result-metrics">
+                                <div class="result-item">
+                                    <span class="result-label">Predicted Demand:</span>
+                                    <span class="result-value" id="predicted-demand">-</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Confidence Level:</span>
+                                    <span class="result-value" id="confidence-level">-</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Revenue Forecast:</span>
+                                    <span class="result-value" id="revenue-forecast">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-panel">
+                        <div class="chart-container">
+                            <h3>Demand Forecast Visualization</h3>
+                            <div style="position: relative; height: 350px;">
+                                <canvas id="forecast-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="feature-importance">
+                            <h4>Model Feature Importance</h4>
+                            <div class="feature-list" id="feature-importance-list">
+                                <div class="feature-item">
+                                    <span class="feature-name">Historical Sales (30d)</span>
+                                    <div class="feature-bar">
+                                        <div class="feature-value" style="width: 85%"></div>
+                                    </div>
+                                    <span class="feature-score">0.85</span>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="feature-name">Seasonal Index</span>
+                                    <div class="feature-bar">
+                                        <div class="feature-value" style="width: 72%"></div>
+                                    </div>
+                                    <span class="feature-score">0.72</span>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="feature-name">Promotion Impact</span>
+                                    <div class="feature-bar">
+                                        <div class="feature-value" style="width: 68%"></div>
+                                    </div>
+                                    <span class="feature-score">0.68</span>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="feature-name">External Factors</span>
+                                    <div class="feature-bar">
+                                        <div class="feature-value" style="width: 45%"></div>
+                                    </div>
+                                    <span class="feature-score">0.45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Optimization -->
+            <section id="inventory" class="tab-content">
+                <div class="demo-header">
+                    <h2>Real-Time Inventory Optimization</h2>
+                    <p>Optimize stock levels and reorder points with live calculations</p>
+                </div>
+
+                <div class="inventory-interface">
+                    <div class="current-inventory">
+                        <h3>Current Inventory Status</h3>
+                        <div class="inventory-grid" id="inventory-grid">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="optimization-controls">
+                        <h3>Optimization Parameters</h3>
+                        <div class="controls-grid">
+                            <div class="form-group">
+                                <label class="form-label">Service Level Target</label>
+                                <select class="form-control" id="service-level">
+                                    <option value="0.90">90%</option>
+                                    <option value="0.95" selected>95%</option>
+                                    <option value="0.99">99%</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Holding Cost Rate</label>
+                                <select class="form-control" id="holding-cost">
+                                    <option value="0.15">15%</option>
+                                    <option value="0.20" selected>20%</option>
+                                    <option value="0.25">25%</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Order Cost</label>
+                                <input type="number" class="form-control" id="order-cost" value="50" min="10" max="200">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Lead Time Variability</label>
+                                <select class="form-control" id="lead-time-var">
+                                    <option value="0.1">Low (±10%)</option>
+                                    <option value="0.2" selected>Medium (±20%)</option>
+                                    <option value="0.3">High (±30%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" id="optimize-inventory">
+                            ⚡ Optimize Inventory
+                        </button>
+                    </div>
+
+                    <div class="optimization-results" id="optimization-results" style="display: none;">
+                        <h3>Optimization Recommendations</h3>
+                        <div class="recommendations-grid" id="recommendations-grid">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+
+                        <div class="cost-analysis">
+                            <h4>Cost-Benefit Analysis</h4>
+                            <div class="analysis-metrics">
+                                <div class="analysis-item">
+                                    <span class="analysis-label">Current Total Cost:</span>
+                                    <span class="analysis-value" id="current-cost">-</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <span class="analysis-label">Optimized Total Cost:</span>
+                                    <span class="analysis-value" id="optimized-cost">-</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <span class="analysis-label">Monthly Savings:</span>
+                                    <span class="analysis-value highlight" id="monthly-savings">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Testing -->
+            <section id="api" class="tab-content">
+                <div class="demo-header">
+                    <h2>Live API Testing Interface</h2>
+                    <p>Test API endpoints with real responses and performance monitoring</p>
+                </div>
+
+                <div class="api-interface">
+                    <div class="api-controls">
+                        <div class="endpoint-selector">
+                            <label class="form-label">Select API Endpoint</label>
+                            <select class="form-control" id="api-endpoint">
+                                <option value="predict">POST /predict - Single Prediction</option>
+                                <option value="batch">POST /predict/batch - Batch Predictions</option>
+                                <option value="optimize">POST /inventory/optimize - Inventory Optimization</option>
+                                <option value="health">GET /health - System Health</option>
+                            </select>
+                        </div>
+
+                        <div class="request-body">
+                            <label class="form-label">Request Body (JSON)</label>
+                            <textarea class="form-control" id="request-body" rows="10" placeholder="Request body will be auto-generated based on endpoint selection"></textarea>
+                        </div>
+
+                        <div class="api-actions">
+                            <button class="btn btn--primary" id="send-request">🚀 Send Request</button>
+                            <button class="btn btn--secondary" id="clear-response">🗑️ Clear Response</button>
+                        </div>
+                    </div>
+
+                    <div class="api-response">
+                        <div class="response-header">
+                            <h3>API Response</h3>
+                            <div class="response-meta">
+                                <span class="status-code" id="response-status">Ready</span>
+                                <span class="response-time" id="response-time">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="response-body">
+                            <pre><code id="response-content">Click "Send Request" to see API response</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="api-performance">
+                    <h3>API Performance Monitoring</h3>
+                    <div class="performance-metrics">
+                        <div class="perf-metric">
+                            <div class="perf-value" id="avg-response">87ms</div>
+                            <div class="perf-label">Avg Response Time</div>
+                        </div>
+                        <div class="perf-metric">
+                            <div class="perf-value" id="success-rate">99.7%</div>
+                            <div class="perf-label">Success Rate</div>
+                        </div>
+                        <div class="perf-metric">
+                            <div class="perf-value" id="requests-count">1,247</div>
+                            <div class="perf-label">Requests Today</div>
+                        </div>
+                        <div class="perf-metric">
+                            <div class="perf-value" id="error-count">4</div>
+                            <div class="perf-label">Errors (24h)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Pipeline -->
+            <section id="pipeline" class="tab-content">
+                <div class="demo-header">
+                    <h2>Data Pipeline Simulation</h2>
+                    <p>Watch the complete data processing and model training pipeline in action</p>
+                </div>
+
+                <div class="pipeline-interface">
+                    <div class="pipeline-controls">
+                        <button class="btn btn--primary" id="start-pipeline">▶️ Start Full Pipeline</button>
+                        <button class="btn btn--secondary" id="reset-pipeline">🔄 Reset Pipeline</button>
+                    </div>
+
+                    <div class="pipeline-stages">
+                        <div class="stage" data-stage="ingestion">
+                            <div class="stage-header">
+                                <div class="stage-icon">📊</div>
+                                <div class="stage-info">
+                                    <h4>Data Ingestion</h4>
+                                    <p>Loading data from multiple sources</p>
+                                </div>
+                                <div class="stage-status" id="status-ingestion">Pending</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-ingestion"></div>
+                                </div>
+                                <span class="progress-text" id="text-ingestion">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="stage" data-stage="validation">
+                            <div class="stage-header">
+                                <div class="stage-icon">✅</div>
+                                <div class="stage-info">
+                                    <h4>Data Validation</h4>
+                                    <p>Quality checks and schema validation</p>
+                                </div>
+                                <div class="stage-status" id="status-validation">Pending</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-validation"></div>
+                                </div>
+                                <span class="progress-text" id="text-validation">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="stage" data-stage="transformation">
+                            <div class="stage-header">
+                                <div class="stage-icon">⚙️</div>
+                                <div class="stage-info">
+                                    <h4>Feature Engineering</h4>
+                                    <p>Creating ML-ready features</p>
+                                </div>
+                                <div class="stage-status" id="status-transformation">Pending</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-transformation"></div>
+                                </div>
+                                <span class="progress-text" id="text-transformation">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="stage" data-stage="training">
+                            <div class="stage-header">
+                                <div class="stage-icon">🤖</div>
+                                <div class="stage-info">
+                                    <h4>Model Training</h4>
+                                    <p>Training ensemble models</p>
+                                </div>
+                                <div class="stage-status" id="status-training">Pending</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-training"></div>
+                                </div>
+                                <span class="progress-text" id="text-training">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="stage" data-stage="deployment">
+                            <div class="stage-header">
+                                <div class="stage-icon">🚀</div>
+                                <div class="stage-info">
+                                    <h4>Model Deployment</h4>
+                                    <p>Deploying to production</p>
+                                </div>
+                                <div class="stage-status" id="status-deployment">Pending</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-deployment"></div>
+                                </div>
+                                <span class="progress-text" id="text-deployment">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-logs">
+                        <h3>Pipeline Logs</h3>
+                        <div class="logs-container">
+                            <pre id="pipeline-logs-content">Pipeline ready to start...</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span class="toast-icon">✅</span>
+            <span class="toast-message">Success!</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
