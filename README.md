@@ -1,5 +1,5 @@
 # Intelligent Supply Chain Optimizer - Live Demo
-
+SEE WORKING MODEL HERE :https://jocular-fox-5a4ac4.netlify.app/
 ## Project Overview
 
 The **Intelligent Supply Chain Optimizer** is an advanced, interactive live demo showcasing a complete end-to-end machine learning system designed to optimize supply chain operations through real-time demand forecasting and inventory optimization. This project demonstrates practical usage with realistic sample data, working ML models, and a professional interface suitable for live presentations and interviews.
